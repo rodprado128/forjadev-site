@@ -297,7 +297,7 @@ main, .rodape { position: relative; z-index: 1; }
 .exemplo-par span::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--cor); }
 .exemplo-par .icone { color: var(--fd-texto); }
 
-/* ── Sócios ── */
+/* ── Quem conduz ── */
 .socios-grade { display: grid; gap: var(--fd-g-esp-6); margin-top: var(--fd-g-esp-2); }
 .socio { display: grid; gap: var(--fd-g-esp-3); align-content: start; }
 .socio-cabeca { display: flex; align-items: center; gap: var(--fd-g-esp-4); }
@@ -308,7 +308,7 @@ main, .rodape { position: relative; z-index: 1; }
 .socio-temas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--fd-g-esp-1); }
 .socio-temas li { padding: 3px 9px; border-radius: var(--fd-raio-controle); border: 1.5px solid var(--fd-borda-forte); font: var(--fd-tipo-texto-p); font-size: 13px; font-weight: 600; }
 @media (min-width: 768px) {
-  .socios-grade { grid-template-columns: 1fr 1fr; }
+  .socios-grade { grid-template-columns: minmax(0, 640px); }
 }
 
 /* ── Contato ── */

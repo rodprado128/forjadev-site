@@ -16,7 +16,7 @@ Segue o sistema de marca ForjaDev 2027.3, "Mapa de linhas": cada sistema do clie
 | `assets/js/site.js` | Tema, menu, palavras que acendem, formulário |
 | `assets/js/cerebro.js` | Cérebro em tela cheia (canvas): capítulos-neurônio, câmera guiada pela rolagem, luz no cursor |
 | `assets/marca/` | Logos, favicons e imagem de compartilhamento |
-| `assets/img/socios/` | Fotos dos sócios fundadores |
+| `assets/img/socios/` | Foto do fundador |
 | `CNAME`, `.nojekyll`, `robots.txt`, `sitemap.xml` | Configuração do domínio e do Pages |
 
 ## Como o site é montado
