@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acesso negado · ForjaDev</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/marca/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/marca/forjadev-favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try { var t = localStorage.getItem('fd-tema'); if (t === 'claro' || t === 'escuro') document.documentElement.setAttribute('data-tema', t); } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <style>
+    /* 403 · estação fechada. Placa clara ou grafite (60), tinta no conteúdo (30),
+       amarelo só como sinal (10): o ponto que anda e para na barreira. */
+    .erro { min-height: 100svh; display: grid; place-items: center; padding: var(--fd-g-esp-7) var(--site-margem); }
+    .erro-caixa { display: grid; gap: var(--fd-g-esp-5); justify-items: start; width: 100%; max-width: 680px; }
+    .erro-logo { display: inline-flex; border-radius: var(--fd-raio-controle); }
+    .erro-logo img { height: 32px; width: auto; }
+    .erro-logo .logo-escuro { display: none; }
+    [data-tema="escuro"] .erro-logo .logo-claro { display: none; }
+    [data-tema="escuro"] .erro-logo .logo-escuro { display: block; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-tema="claro"]) .erro-logo .logo-claro { display: none; }
+      :root:not([data-tema="claro"]) .erro-logo .logo-escuro { display: block; }
+    }
+
+    /* Diagrama: linha de tinta em ângulo de mapa, estações em disco da placa,
+       sinal amarelo que avança uma vez e para antes da estação barrada. */
+    .erro-mapa { width: 100%; height: auto; margin-block: var(--fd-g-esp-2); }
+    .erro-mapa .linha { stroke: var(--fd-contorno); stroke-width: var(--fd-traco-linha); stroke-linecap: round; }
+    .erro-mapa .linha-cortada { stroke: var(--fd-borda-forte); stroke-width: var(--fd-traco-linha); stroke-linecap: round; stroke-dasharray: 0.1 18; }
+    .erro-mapa .estacao { fill: var(--fd-fundo); stroke: var(--fd-contorno); stroke-width: 4.5; }
+    .erro-mapa .barreira-anel { fill: none; stroke: var(--fd-sinal); stroke-width: 4; }
+    .erro-mapa .barreira { fill: var(--fd-fundo); stroke: var(--fd-contorno); stroke-width: 6; }
+    .erro-mapa .barreira-traco { stroke: var(--fd-contorno); stroke-width: 6; stroke-linecap: round; }
+    .erro-mapa .fio { stroke: var(--fd-contorno); stroke-width: var(--fd-traco); }
+    .erro-mapa .placa-403 { fill: var(--fd-faixa); }
+    .erro-mapa .placa-403-ponto { fill: var(--fd-sinal); }
+    .erro-mapa .placa-403-texto { fill: var(--fd-faixa-texto); font: var(--fd-tipo-rotulo); font-variant-numeric: tabular-nums; }
+    .erro-mapa .sinal { fill: var(--fd-sinal); stroke: var(--fd-contorno); stroke-width: var(--fd-traco-estacao); }
+    /* estado final é o repouso: sem animação, o sinal já está parado na barreira */
+    @media (prefers-reduced-motion: no-preference) {
+      .erro-mapa .sinal-grupo { animation: erro-sinal 820ms var(--fd-g-curva-saida) 240ms backwards; }
+      @keyframes erro-sinal { from { transform: translateX(-388px); } to { transform: translateX(0); } }
+    }
+
+    .erro-codigo { font: var(--fd-tipo-rotulo); color: var(--fd-texto-suave); font-variant-numeric: tabular-nums; }
+    .erro-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fd-g-esp-3) var(--fd-g-esp-4); }
+    .erro-acoes .fd-botao--fantasma { min-height: 52px; }
+
+    /* Entrada curta em cascata, uma vez. O conteúdo nunca depende dela para aparecer. */
+    @media (prefers-reduced-motion: no-preference) {
+      .erro-caixa > * { animation: fd-surgir 300ms var(--fd-g-curva-saida) backwards; }
+      .erro-caixa > :nth-child(2) { animation-delay: 40ms; }
+      .erro-caixa > :nth-child(3) { animation-delay: 90ms; }
+      .erro-caixa > :nth-child(4) { animation-delay: 130ms; }
+      .erro-caixa > :nth-child(5) { animation-delay: 180ms; }
+      .erro-caixa > :nth-child(6) { animation-delay: 230ms; }
+    }
+    @media (max-width: 767px) {
+      .erro { padding-block: var(--fd-g-esp-6); }
+      .erro-acoes { width: 100%; }
+      .erro-acoes .fd-botao--g { flex: 1 1 auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="erro">
+    <div class="erro-caixa">
+      <a class="erro-logo" href="/" aria-label="ForjaDev, ir para o início">
+        <img class="logo-claro" src="/assets/marca/forjadev-horizontal.svg" alt="ForjaDev" width="161" height="32">
+        <img class="logo-escuro" src="/assets/marca/forjadev-horizontal-negativo.svg" alt="" aria-hidden="true" width="161" height="32">
+      </a>
+
+      <svg class="erro-mapa" viewBox="0 0 640 132" aria-hidden="true" focusable="false">
+        <line class="linha-cortada" x1="572" y1="84" x2="632" y2="84"></line>
+        <line class="linha" x1="12" y1="84" x2="452" y2="84"></line>
+        <circle class="estacao" cx="64" cy="84" r="12"></circle>
+        <circle class="estacao" cx="208" cy="84" r="12"></circle>
+        <circle class="estacao" cx="352" cy="84" r="12"></circle>
+        <g class="sinal-grupo"><circle class="sinal" cx="452" cy="84" r="10"></circle></g>
+        <line class="fio" x1="528" y1="38" x2="528" y2="52"></line>
+        <circle class="barreira-anel" cx="528" cy="84" r="34"></circle>
+        <circle class="barreira" cx="528" cy="84" r="25"></circle>
+        <line class="barreira-traco" x1="510" y1="102" x2="546" y2="66"></line>
+        <rect class="placa-403" x="490" y="6" width="76" height="30" rx="4"></rect>
+        <circle class="placa-403-ponto" cx="508" cy="21" r="5"></circle>
+        <text class="placa-403-texto" x="521" y="26">403</text>
+      </svg>
+
+      <h1 class="t-titulo-1">Esta estação não é pública.</h1>
+      <p class="secao-intro">O endereço existe, mas pede permissão para entrar. Se você acha que deveria ter acesso a esta página, fale com a gente pelo contato.</p>
+      <p class="erro-codigo">Erro 403 · Acesso negado</p>
+      <div class="erro-acoes">
+        <a class="fd-botao fd-botao--g" href="/">Voltar ao início</a>
+        <a class="fd-botao fd-botao--fantasma" href="/#contato">Falar com a gente</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
